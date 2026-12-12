@@ -1,0 +1,44 @@
+[
+  {
+    "id": "auth-pass",
+    "from_domain": "notifications.example",
+    "reply_to_domain": "Notifications.Example.",
+    "trusted_gateway": {"spf": "fail", "dkim": "pass", "dmarc": "pass"},
+    "sender_claim": null
+  },
+  {
+    "id": "auth-fail",
+    "from_domain": "notifications.example",
+    "reply_to_domain": null,
+    "trusted_gateway": {"spf": "pass", "dkim": "fail", "dmarc": "fail"},
+    "sender_claim": "pass"
+  },
+  {
+    "id": "untrusted-only",
+    "from_domain": "notifications.example",
+    "reply_to_domain": null,
+    "trusted_gateway": null,
+    "sender_claim": "pass"
+  },
+  {
+    "id": "reply-differs",
+    "from_domain": "notifications.example",
+    "reply_to_domain": "replies.example",
+    "trusted_gateway": {"spf": "pass", "dkim": "pass", "dmarc": "pass"},
+    "sender_claim": null
+  },
+  {
+    "id": "inconclusive",
+    "from_domain": "notifications.example",
+    "reply_to_domain": null,
+    "trusted_gateway": {"spf": "pass", "dkim": "none", "dmarc": "unknown"},
+    "sender_claim": null
+  },
+  {
+    "id": "inconsistent",
+    "from_domain": "notifications.example",
+    "reply_to_domain": null,
+    "trusted_gateway": {"spf": "fail", "dkim": "none", "dmarc": "pass"},
+    "sender_claim": null
+  }
+]

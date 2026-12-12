@@ -1,0 +1,7 @@
+Release: SYN-REL-01 | Service: paper-orchard | As of (UTC): 2026-01-15
+  PRESENT evidence component-review: SYN-ART-02
+  PRESENT evidence source-review: SYN-ART-01
+  PASS    finding SYN-F-01 [high, source-review]: exception accepted: SYN-APP-01 (expires 2026-02-01, exclusive)
+  REVIEW  finding SYN-F-02 [medium, component-review]: policy severity action
+  PASS    finding SYN-F-03 [low, source-review]: policy severity action
+Decision: REVIEW | missing evidence: 0 | findings: 2 pass, 1 review, 0 block

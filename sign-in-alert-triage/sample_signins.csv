@@ -1,0 +1,11 @@
+event_id,timestamp,account,source_ip,outcome
+E04,2026-01-02T09:04:00Z,acct-alpha,192.0.2.41,success
+E01,2026-01-02T08:59:00Z,acct-alpha,192.0.2.41,failure
+E02,2026-01-02T09:01:00Z,acct-alpha,192.0.2.41,failure
+E03,2026-01-02T09:03:40Z,acct-alpha,192.0.2.41,failure
+E02,2026-01-02T09:01:00Z,acct-alpha,192.0.2.41,failure
+E05,2026-01-02T09:03:00Z,acct-beta,198.51.100.17,failure
+E06,2026-01-02T09:04:30Z,acct-beta,198.51.100.17,success
+E07,2026-01-02T09:02:00Z,acct-gamma,203.0.113.23,failure
+E08,2026-01-02T09:03:00Z,acct-gamma,203.0.113.24,success
+E09,2026-01-02T09:03:00,acct-delta,203.0.113.50,success

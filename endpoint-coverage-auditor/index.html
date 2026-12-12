@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Endpoint Coverage Audit</title><style>body{font:1rem system-ui;margin:2rem auto;padding:0 1rem;max-width:75rem;color:#172634;background:#f4f7fa}h1,h2{line-height:1.15}section{margin:2rem 0;overflow-x:auto}table{border-collapse:collapse;width:100%;background:white}td,th{text-align:left;padding:.55rem;border:1px solid #b9c5d0}th{background:#173852;color:white}tr:nth-child(even){background:#edf4fa}a{color:#08518d}</style></head><body>
+<h1>Endpoint Coverage Audit</h1>
+<p>Snapshot: <time>2042-04-18T12:00:00Z</time>. Rates use assets of known, applicable classes; unresolved classification is shown as review but excluded from rates.</p>
+<p><a href="coverage.csv" download>Coverage CSV</a> · <a href="evidence.csv" download>Evidence CSV</a></p>
+<section><h2>Coverage summary</h2>
+<table><thead><tr><th scope="col">Control</th><th scope="col">Window (days)</th><th scope="col">covered</th><th scope="col">missing</th><th scope="col">stale</th><th scope="col">unknown</th><th scope="col">review</th><th scope="col">not_applicable</th><th scope="col">Known applicable</th><th scope="col">Coverage rate</th></tr></thead><tbody><tr><td>endpoint_protection</td><td>2</td><td>3</td><td>1</td><td>1</td><td>0</td><td>2</td><td>1</td><td>6</td><td>50.0%</td></tr>
+<tr><td>network_logging</td><td>1</td><td>2</td><td>1</td><td>0</td><td>1</td><td>2</td><td>2</td><td>5</td><td>40.0%</td></tr>
+<tr><td>patch_inventory</td><td>7</td><td>2</td><td>1</td><td>1</td><td>1</td><td>2</td><td>1</td><td>6</td><td>33.3%</td></tr></tbody></table>
+</section><section><h2>Remediation queue</h2>
+<table><thead><tr><th scope="col">Priority</th><th scope="col">Asset</th><th scope="col">Class</th><th scope="col">Control</th><th scope="col">Status</th><th scope="col">Reason</th><th scope="col">Action</th></tr></thead><tbody><tr><td>P1</td><td>SYN-02</td><td>server</td><td>endpoint_protection</td><td>stale</td><td>Verified report is older than 2 days.</td><td>Check the last successful report and restore telemetry.</td></tr>
+<tr><td>P1</td><td>SYN-02</td><td>server</td><td>network_logging</td><td>missing</td><td>No observation resolved to this asset and control.</td><td>Check deployment and export scope; restore reporting if required.</td></tr>
+<tr><td>P2</td><td>SYN-03</td><td>server</td><td>patch_inventory</td><td>missing</td><td>No observation resolved to this asset and control.</td><td>Check deployment and export scope; restore reporting if required.</td></tr>
+<tr><td>P2</td><td>SYN-05</td><td>workstation</td><td>patch_inventory</td><td>stale</td><td>Verified report is older than 7 days.</td><td>Check the last successful report and restore telemetry.</td></tr>
+<tr><td>P2</td><td>SYN-07</td><td>network_appliance</td><td>network_logging</td><td>unknown</td><td>Matched reports have no usable non-future timestamp.</td><td>Verify the source clock and export timestamps, then repeat the audit.</td></tr>
+<tr><td>P3</td><td>SYN-03</td><td>server</td><td>endpoint_protection</td><td>review</td><td>Unresolved identity evidence; no verified fresh report.</td><td>Resolve the identity mapping or asset classification before counting coverage.</td></tr>
+<tr><td>P3</td><td>SYN-04</td><td>server</td><td>network_logging</td><td>review</td><td>Unresolved identity evidence; no verified fresh report.</td><td>Resolve the identity mapping or asset classification before counting coverage.</td></tr>
+<tr><td>P3</td><td>SYN-04</td><td>server</td><td>patch_inventory</td><td>unknown</td><td>Matched reports have no usable non-future timestamp.</td><td>Verify the source clock and export timestamps, then repeat the audit.</td></tr>
+<tr><td>P3</td><td>SYN-06</td><td>workstation</td><td>endpoint_protection</td><td>missing</td><td>No observation resolved to this asset and control.</td><td>Check deployment and export scope; restore reporting if required.</td></tr>
+<tr><td>P3</td><td>SYN-06</td><td>workstation</td><td>patch_inventory</td><td>review</td><td>Unresolved identity evidence; no verified fresh report.</td><td>Resolve the identity mapping or asset classification before counting coverage.</td></tr>
+<tr><td>P3</td><td>SYN-08</td><td>unknown</td><td>endpoint_protection</td><td>review</td><td>Asset class is unknown; applicability cannot be determined.</td><td>Resolve the identity mapping or asset classification before counting coverage.</td></tr>
+<tr><td>P3</td><td>SYN-08</td><td>unknown</td><td>network_logging</td><td>review</td><td>Asset class is unknown; applicability cannot be determined.</td><td>Resolve the identity mapping or asset classification before counting coverage.</td></tr>
+<tr><td>P3</td><td>SYN-08</td><td>unknown</td><td>patch_inventory</td><td>review</td><td>Asset class is unknown; applicability cannot be determined.</td><td>Resolve the identity mapping or asset classification before counting coverage.</td></tr></tbody></table>
+</section><section><h2>Evidence requiring attention</h2>
+<table><thead><tr><th scope="col">Observation</th><th scope="col">Control</th><th scope="col">Decision</th><th scope="col">Candidates</th><th scope="col">Timestamp</th><th scope="col">Reason</th></tr></thead><tbody><tr><td>DEMO-06</td><td>endpoint_protection</td><td>review</td><td>SYN-03;SYN-04</td><td>valid</td><td>Hostname maps to more than one inventory asset.</td></tr>
+<tr><td>DEMO-09</td><td>network_logging</td><td>review</td><td>SYN-03;SYN-04</td><td>valid</td><td>Hostname maps to more than one inventory asset.</td></tr>
+<tr><td>DEMO-10</td><td>patch_inventory</td><td>matched</td><td>SYN-04</td><td>invalid</td><td>Unique inventory ID; no contradictory hostname candidate.</td></tr>
+<tr><td>DEMO-12</td><td>network_logging</td><td>out_of_scope</td><td>SYN-05</td><td>valid</td><td>Unique inventory ID; no contradictory hostname candidate. Control does not apply to this asset class.</td></tr>
+<tr><td>DEMO-14</td><td>patch_inventory</td><td>review</td><td>SYN-02;SYN-06</td><td>valid</td><td>Supplied ID and hostname point to different assets.</td></tr>
+<tr><td>DEMO-15</td><td>network_logging</td><td>matched</td><td>SYN-07</td><td>future</td><td>Unique inventory ID; no contradictory hostname candidate.</td></tr>
+<tr><td>DEMO-16</td><td>endpoint_protection</td><td>unmatched</td><td></td><td>valid</td><td>No supplied identifier resolves to an inventory asset.</td></tr>
+<tr><td>DEMO-17</td><td>patch_inventory</td><td>matched</td><td>SYN-04</td><td>blank</td><td>Unique inventory ID; no contradictory hostname candidate.</td></tr></tbody></table>
+</section></body></html>

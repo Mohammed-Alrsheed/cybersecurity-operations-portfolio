@@ -1,0 +1,9 @@
+asset_id,hostname,asset_class,criticality
+SYN-01,ops-anchor.demo.invalid,server,high
+SYN-02,ops-basin.demo.invalid,server,high
+SYN-03,ops-drift.demo.invalid,server,medium
+SYN-04,ops-drift.demo.invalid,server,medium
+SYN-05,desk-flint.demo.invalid,workstation,medium
+SYN-06,desk-glass.demo.invalid,workstation,low
+SYN-07,net-harbor.demo.invalid,network_appliance,high
+SYN-08,unclassified-iris.demo.invalid,unknown,unknown

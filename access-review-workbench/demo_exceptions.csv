@@ -1,0 +1,4 @@
+account_id,service,role,finding,expires_on,approval_ref
+fic-cedar,fictional-moon-archive,reader,stale_review,2026-12-31,FICTIONAL-AR-101
+fic-luna,fictional-drift-catalog,admin,stale_review,2026-12-01,FICTIONAL-AR-102
+fic-river,fictional-drift-catalog,reader,stale_review,2026-12-12,FICTIONAL-AR-103

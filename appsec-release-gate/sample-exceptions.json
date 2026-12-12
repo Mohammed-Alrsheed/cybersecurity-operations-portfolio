@@ -1,0 +1,9 @@
+[
+  {
+    "finding_id": "SYN-F-01",
+    "service": "paper-orchard",
+    "approved_on": "2026-01-01",
+    "expires_on": "2026-02-01",
+    "approval_ref": "SYN-APP-01"
+  }
+]

@@ -1,0 +1,10 @@
+{"event_id":"E04","timestamp":"2026-01-02T09:04:00Z","account":"acct-alpha","source_ip":"192.0.2.41","outcome":"success"}
+{"event_id":"E01","timestamp":"2026-01-02T08:59:00Z","account":"acct-alpha","source_ip":"192.0.2.41","outcome":"failure"}
+{"event_id":"E02","timestamp":"2026-01-02T09:01:00Z","account":"acct-alpha","source_ip":"192.0.2.41","outcome":"failure"}
+{"event_id":"E03","timestamp":"2026-01-02T09:03:40Z","account":"acct-alpha","source_ip":"192.0.2.41","outcome":"failure"}
+{"event_id":"E02","timestamp":"2026-01-02T09:01:00Z","account":"acct-alpha","source_ip":"192.0.2.41","outcome":"failure"}
+{"event_id":"E05","timestamp":"2026-01-02T09:03:00Z","account":"acct-beta","source_ip":"198.51.100.17","outcome":"failure"}
+{"event_id":"E06","timestamp":"2026-01-02T09:04:30Z","account":"acct-beta","source_ip":"198.51.100.17","outcome":"success"}
+{"event_id":"E07","timestamp":"2026-01-02T09:02:00Z","account":"acct-gamma","source_ip":"203.0.113.23","outcome":"failure"}
+{"event_id":"E08","timestamp":"2026-01-02T09:03:00Z","account":"acct-gamma","source_ip":"203.0.113.24","outcome":"success"}
+{"event_id":"E09","timestamp":"2026-01-02T09:03:00","account":"acct-delta","source_ip":"203.0.113.50","outcome":"success"}

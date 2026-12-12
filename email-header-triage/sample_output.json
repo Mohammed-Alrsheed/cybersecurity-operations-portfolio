@@ -1,0 +1,112 @@
+[
+  {
+    "id": "auth-pass",
+    "disposition": "low_signal",
+    "reason": "no_elevated_signal_in_checked_metadata",
+    "evidence": {
+      "from_domain": "notifications.example",
+      "reply_to_domain": "notifications.example",
+      "reply_to_check": "same_domain",
+      "trusted_gateway": {
+        "spf": "fail",
+        "dkim": "pass",
+        "dmarc": "pass"
+      },
+      "sender_claim": null,
+      "sender_claim_used": false
+    },
+    "analyst_pivot": "If this was reported, review the trusted delivery event for any independent alerts.",
+    "recommended_next_step": "Do not mark the message safe on header metadata alone."
+  },
+  {
+    "id": "auth-fail",
+    "disposition": "escalate",
+    "reason": "trusted_dmarc_fail",
+    "evidence": {
+      "from_domain": "notifications.example",
+      "reply_to_domain": null,
+      "reply_to_check": "not_present",
+      "trusted_gateway": {
+        "spf": "pass",
+        "dkim": "fail",
+        "dmarc": "fail"
+      },
+      "sender_claim": "pass",
+      "sender_claim_used": false
+    },
+    "analyst_pivot": "Inspect the trusted delivery event for the gateway's DMARC alignment details.",
+    "recommended_next_step": "Keep the case open and escalate for analyst review; do not label it confirmed phishing."
+  },
+  {
+    "id": "untrusted-only",
+    "disposition": "needs_review",
+    "reason": "no_trusted_gateway_verdict",
+    "evidence": {
+      "from_domain": "notifications.example",
+      "reply_to_domain": null,
+      "reply_to_check": "not_present",
+      "trusted_gateway": null,
+      "sender_claim": "pass",
+      "sender_claim_used": false
+    },
+    "analyst_pivot": "Retrieve the matching delivery event from the receiving gateway's trusted records.",
+    "recommended_next_step": "Do not clear the case based on the sender-supplied authentication claim."
+  },
+  {
+    "id": "reply-differs",
+    "disposition": "needs_review",
+    "reason": "different_reply_to_domain",
+    "evidence": {
+      "from_domain": "notifications.example",
+      "reply_to_domain": "replies.example",
+      "reply_to_check": "different_domain",
+      "trusted_gateway": {
+        "spf": "pass",
+        "dkim": "pass",
+        "dmarc": "pass"
+      },
+      "sender_claim": null,
+      "sender_claim_used": false
+    },
+    "analyst_pivot": "Check the sender and reply destination against approved internal service records.",
+    "recommended_next_step": "Verify the destination via a known channel before replying."
+  },
+  {
+    "id": "inconclusive",
+    "disposition": "needs_review",
+    "reason": "trusted_dmarc_inconclusive",
+    "evidence": {
+      "from_domain": "notifications.example",
+      "reply_to_domain": null,
+      "reply_to_check": "not_present",
+      "trusted_gateway": {
+        "spf": "pass",
+        "dkim": "none",
+        "dmarc": "unknown"
+      },
+      "sender_claim": null,
+      "sender_claim_used": false
+    },
+    "analyst_pivot": "Check the receiving gateway's authentication verdict and reason for the missing or inconclusive DMARC result.",
+    "recommended_next_step": "Leave the case open until the trusted evidence is sufficient."
+  },
+  {
+    "id": "inconsistent",
+    "disposition": "needs_review",
+    "reason": "dmarc_pass_without_observed_spf_or_dkim_pass",
+    "evidence": {
+      "from_domain": "notifications.example",
+      "reply_to_domain": null,
+      "reply_to_check": "not_present",
+      "trusted_gateway": {
+        "spf": "fail",
+        "dkim": "none",
+        "dmarc": "pass"
+      },
+      "sender_claim": null,
+      "sender_claim_used": false
+    },
+    "analyst_pivot": "Compare the normalized row with the original trusted delivery event.",
+    "recommended_next_step": "Treat the verdicts as incomplete or inconsistent; do not clear the case."
+  }
+]

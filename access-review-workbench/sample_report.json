@@ -1,0 +1,168 @@
+{
+  "as_of": "2026-12-12",
+  "stale_days": 90,
+  "summary": {
+    "grants_reviewed": 7,
+    "open_findings": 9,
+    "deferred_findings": 1
+  },
+  "findings": [
+    {
+      "account_id": "fic-flint",
+      "service": "fictional-moon-archive",
+      "role": "admin",
+      "finding": "inactive_privilege",
+      "severity": "critical",
+      "state": "open",
+      "evidence": {
+        "identity_status": "departed",
+        "privileged": true
+      },
+      "next_step": "Confirm the offboarding or suspension record and request a privilege decision from the access team."
+    },
+    {
+      "account_id": "fic-luna",
+      "service": "fictional-drift-catalog",
+      "role": "admin",
+      "finding": "inactive_privilege",
+      "severity": "critical",
+      "state": "open",
+      "evidence": {
+        "identity_status": "disabled",
+        "privileged": true
+      },
+      "next_step": "Confirm the offboarding or suspension record and request a privilege decision from the access team."
+    },
+    {
+      "account_id": "fic-ghost",
+      "service": "fictional-moon-archive",
+      "role": "editor",
+      "finding": "unaccountable_owner",
+      "severity": "high",
+      "state": "open",
+      "evidence": {
+        "owner_id": null,
+        "owner_status": null,
+        "reason": "missing"
+      },
+      "next_step": "Have the service team name an active, distinct reviewer."
+    },
+    {
+      "account_id": "fic-ghost",
+      "service": "fictional-moon-archive",
+      "role": "editor",
+      "finding": "unknown_account",
+      "severity": "high",
+      "state": "open",
+      "evidence": {
+        "identity_status": null,
+        "privileged": false
+      },
+      "next_step": "Trace the account to an authoritative identity record; route unresolved access to security."
+    },
+    {
+      "account_id": "fic-luna",
+      "service": "fictional-drift-catalog",
+      "role": "admin",
+      "finding": "unaccountable_owner",
+      "severity": "high",
+      "state": "open",
+      "evidence": {
+        "owner_id": "fic-flint",
+        "owner_status": "departed",
+        "reason": "not-active"
+      },
+      "next_step": "Have the service team name an active, distinct reviewer."
+    },
+    {
+      "account_id": "fic-wren",
+      "service": "fictional-drift-catalog",
+      "role": "reader",
+      "finding": "unaccountable_owner",
+      "severity": "high",
+      "state": "open",
+      "evidence": {
+        "owner_id": "fic-wren",
+        "owner_status": "active",
+        "reason": "self-review"
+      },
+      "next_step": "Have the service team name an active, distinct reviewer."
+    },
+    {
+      "account_id": "fic-luna",
+      "service": "fictional-drift-catalog",
+      "role": "admin",
+      "finding": "stale_review",
+      "severity": "medium",
+      "state": "open",
+      "evidence": {
+        "last_verified": "2026-06-01",
+        "age_days": 194,
+        "threshold_days": 90
+      },
+      "next_step": "Ask the owner to verify the grant against current duties and record a decision.",
+      "exception": {
+        "approval_ref": "FICTIONAL-AR-102",
+        "expires_on": "2026-12-01",
+        "state": "expired"
+      }
+    },
+    {
+      "account_id": "fic-river",
+      "service": "fictional-moon-archive",
+      "role": "reader",
+      "finding": "stale_review",
+      "severity": "medium",
+      "state": "open",
+      "evidence": {
+        "last_verified": "2026-08-01",
+        "age_days": 133,
+        "threshold_days": 90
+      },
+      "next_step": "Ask the owner to verify the grant against current duties and record a decision."
+    },
+    {
+      "account_id": "fic-wren",
+      "service": "fictional-drift-catalog",
+      "role": "reader",
+      "finding": "stale_review",
+      "severity": "medium",
+      "state": "open",
+      "evidence": {
+        "last_verified": null,
+        "age_days": null,
+        "threshold_days": 90
+      },
+      "next_step": "Ask the owner to verify the grant against current duties and record a decision."
+    },
+    {
+      "account_id": "fic-river",
+      "service": "fictional-drift-catalog",
+      "role": "reader",
+      "finding": "stale_review",
+      "severity": "medium",
+      "state": "deferred",
+      "evidence": {
+        "last_verified": "2026-08-01",
+        "age_days": 133,
+        "threshold_days": 90
+      },
+      "next_step": "Reassess at expiration or sooner if the approved scope changes.",
+      "exception": {
+        "approval_ref": "FICTIONAL-AR-103",
+        "expires_on": "2026-12-12",
+        "state": "current"
+      }
+    }
+  ],
+  "unmatched_exceptions": [
+    {
+      "account_id": "fic-cedar",
+      "service": "fictional-moon-archive",
+      "role": "reader",
+      "finding": "stale_review",
+      "expires_on": "2026-12-31",
+      "approval_ref": "FICTIONAL-AR-101"
+    }
+  ]
+}

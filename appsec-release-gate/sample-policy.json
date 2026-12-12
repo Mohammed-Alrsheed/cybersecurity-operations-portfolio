@@ -1,0 +1,11 @@
+{
+  "required_evidence": ["source-review", "component-review"],
+  "severity_actions": {
+    "critical": "BLOCK",
+    "high": "BLOCK",
+    "medium": "REVIEW",
+    "low": "PASS",
+    "info": "PASS"
+  },
+  "waivable_severities": ["high"]
+}

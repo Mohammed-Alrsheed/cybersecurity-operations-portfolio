@@ -1,0 +1,13 @@
+{
+  "release_id": "SYN-REL-01",
+  "service": "paper-orchard",
+  "evidence": [
+    {"type": "source-review", "artifact_ref": "SYN-ART-01"},
+    {"type": "component-review", "artifact_ref": "SYN-ART-02"}
+  ],
+  "findings": [
+    {"id": "SYN-F-01", "severity": "high", "evidence_type": "source-review"},
+    {"id": "SYN-F-02", "severity": "medium", "evidence_type": "component-review"},
+    {"id": "SYN-F-03", "severity": "low", "evidence_type": "source-review"}
+  ]
+}

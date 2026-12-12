@@ -1,0 +1,8 @@
+account_id,service,role,privileged,owner_id,last_verified
+fic-cedar,fictional-moon-archive,reader,false,fic-iris,2026-11-12
+fic-flint,fictional-moon-archive,admin,true,fic-iris,2026-11-10
+fic-ghost,fictional-moon-archive,editor,false,,2026-11-01
+fic-luna,fictional-drift-catalog,admin,true,fic-flint,2026-06-01
+fic-river,fictional-drift-catalog,reader,false,fic-iris,2026-08-01
+fic-river,fictional-moon-archive,reader,false,fic-iris,2026-08-01
+fic-wren,fictional-drift-catalog,reader,false,fic-wren,

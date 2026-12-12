@@ -1,0 +1,25 @@
+asset_id,hostname,asset_class,criticality,control,status,priority,last_seen,evidence_ids,reason,next_action
+SYN-01,ops-anchor.demo.invalid,server,high,endpoint_protection,covered,none,2042-04-18T11:40:00Z,DEMO-01;DEMO-18,Verified report within the 2-day freshness window.,
+SYN-01,ops-anchor.demo.invalid,server,high,network_logging,covered,none,2042-04-18T11:25:00Z,DEMO-02,Verified report within the 1-day freshness window.,
+SYN-01,ops-anchor.demo.invalid,server,high,patch_inventory,covered,none,2042-04-12T00:00:00Z,DEMO-03,Verified report within the 7-day freshness window.,
+SYN-02,ops-basin.demo.invalid,server,high,endpoint_protection,stale,P1,2042-04-15T11:00:00Z,DEMO-04,Verified report is older than 2 days.,Check the last successful report and restore telemetry.
+SYN-02,ops-basin.demo.invalid,server,high,network_logging,missing,P1,,,No observation resolved to this asset and control.,Check deployment and export scope; restore reporting if required.
+SYN-02,ops-basin.demo.invalid,server,high,patch_inventory,covered,none,2042-04-16T14:00:00Z,DEMO-05;DEMO-14,Verified report within the 7-day freshness window. Separate disputed evidence remains in the evidence ledger.,
+SYN-03,ops-drift.demo.invalid,server,medium,endpoint_protection,review,P3,,DEMO-06,Unresolved identity evidence; no verified fresh report.,Resolve the identity mapping or asset classification before counting coverage.
+SYN-03,ops-drift.demo.invalid,server,medium,network_logging,covered,none,2042-04-18T11:45:00Z,DEMO-08;DEMO-09,Verified report within the 1-day freshness window. Separate disputed evidence remains in the evidence ledger.,
+SYN-03,ops-drift.demo.invalid,server,medium,patch_inventory,missing,P2,,,No observation resolved to this asset and control.,Check deployment and export scope; restore reporting if required.
+SYN-04,ops-drift.demo.invalid,server,medium,endpoint_protection,covered,none,2042-04-18T11:35:00Z,DEMO-06;DEMO-07,Verified report within the 2-day freshness window. Separate disputed evidence remains in the evidence ledger.,
+SYN-04,ops-drift.demo.invalid,server,medium,network_logging,review,P3,,DEMO-09,Unresolved identity evidence; no verified fresh report.,Resolve the identity mapping or asset classification before counting coverage.
+SYN-04,ops-drift.demo.invalid,server,medium,patch_inventory,unknown,P3,,DEMO-10;DEMO-17,Matched reports have no usable non-future timestamp.,"Verify the source clock and export timestamps, then repeat the audit."
+SYN-05,desk-flint.demo.invalid,workstation,medium,endpoint_protection,covered,none,2042-04-16T12:00:00Z,DEMO-11,Verified report within the 2-day freshness window.,
+SYN-05,desk-flint.demo.invalid,workstation,medium,network_logging,not_applicable,none,,,Policy excludes this control for the asset class.,
+SYN-05,desk-flint.demo.invalid,workstation,medium,patch_inventory,stale,P2,2042-04-10T06:00:00Z,DEMO-13,Verified report is older than 7 days.,Check the last successful report and restore telemetry.
+SYN-06,desk-glass.demo.invalid,workstation,low,endpoint_protection,missing,P3,,,No observation resolved to this asset and control.,Check deployment and export scope; restore reporting if required.
+SYN-06,desk-glass.demo.invalid,workstation,low,network_logging,not_applicable,none,,,Policy excludes this control for the asset class.,
+SYN-06,desk-glass.demo.invalid,workstation,low,patch_inventory,review,P3,,DEMO-14,Unresolved identity evidence; no verified fresh report.,Resolve the identity mapping or asset classification before counting coverage.
+SYN-07,net-harbor.demo.invalid,network_appliance,high,endpoint_protection,not_applicable,none,,,Policy excludes this control for the asset class.,
+SYN-07,net-harbor.demo.invalid,network_appliance,high,network_logging,unknown,P2,,DEMO-15,Matched reports have no usable non-future timestamp.,"Verify the source clock and export timestamps, then repeat the audit."
+SYN-07,net-harbor.demo.invalid,network_appliance,high,patch_inventory,not_applicable,none,,,Policy excludes this control for the asset class.,
+SYN-08,unclassified-iris.demo.invalid,unknown,unknown,endpoint_protection,review,P3,,,Asset class is unknown; applicability cannot be determined.,Resolve the identity mapping or asset classification before counting coverage.
+SYN-08,unclassified-iris.demo.invalid,unknown,unknown,network_logging,review,P3,,,Asset class is unknown; applicability cannot be determined.,Resolve the identity mapping or asset classification before counting coverage.
+SYN-08,unclassified-iris.demo.invalid,unknown,unknown,patch_inventory,review,P3,,,Asset class is unknown; applicability cannot be determined.,Resolve the identity mapping or asset classification before counting coverage.
