@@ -22,15 +22,15 @@ Input is UTF-8 CSV with headers or JSONL with one object per line. The extension
 - `alerts` includes a chronological timeline with the qualifying failures and the anchor success. `unmatched_failures` includes failures not used as evidence, including subthreshold failures, stale failures, and failures for pairs without a later success. `successes_without_alert` is not a list of verified benign sign-ins.
 - Exact duplicates of normalized evidence are counted once. If one event ID has conflicting evidence, every copy of that ID is excluded. Invalid rows are reported with their line number and skipped when the file is still parseable. Unreadable files, missing CSV headers and structural CSV parsing errors exit with code 2 rather than produce a partial report. Successful execution exits with code 0 even if it finds alerts or skips invalid rows.
 
-## Practice case
+## Example triage case
 
-Open [the sample report](sample_report.json). Why does `E04` alert but `E06` and `E08` do not?
+The [sample report](sample_report.json) flags the successful event `E04`. The results for all three successful sign-ins show how the correlation rule handles distinct accounts, sources, and duplicate events.
 
 - **E04:** E01, E02 and E03 are three distinct failures for the same account and IP. E01 is exactly five minutes earlier, so it counts. The repeated E02 adds no evidence.
 - **E06:** E05 is the only preceding failure for that pair. A password typo followed by a normal sign-in is a plausible explanation, not a finding established by this data.
-- **E08:** E07 is a failure on the same account but from a different IP. Keep E07 unmatched instead of merging the two. E09 has no timezone, so the report excludes it.
+- **E08:** E07 is a failure on the same account but from a different IP. The report leaves E07 unmatched rather than combining events from different IPs. E09 has no timezone, so the report excludes it.
 
-**First analyst pivot:** Look up the alert's anchor event ID (E04 here) in authorized, existing identity audit records. Check the authentication and MFA result, if recorded, and compare the successful device or session with the account's recent known-good sign-ins. Use that evidence to decide whether to escalate for review; do not infer account compromise from a failure count alone.
+**Operational follow-up:** The anchor event ID (`E04` here) links the alert to an existing, authorized identity audit record. The authentication and MFA result, if recorded, and a comparison with recent known-good devices or sessions help determine whether to escalate. The failure count alone does not establish compromise.
 
 ## Limits
 
